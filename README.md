@@ -23,10 +23,10 @@ COPY . .
 RUN CGO_ENABLED=0 go build -o /app/server .
 
 # Stage 2: run only the binary
-FROM gcr.io/distroless/static:nonroot
+FROM gcr.io/distroless/static
 COPY --from=build /app/server /app/server
 EXPOSE 8080
-ENTRYPOINT ["/app/server"]
+CMD ["./server"]
 ```
 
 - `CGO_ENABLED=0` produces a static binary, so it runs on `distroless/static` with no extra libraries.
